@@ -2,11 +2,11 @@
 """Generate d3_schools/data/aliases.csv from TEAM_NAME_ALIASES and MANUAL_ALIASES.
 
 Sources:
-  1. TEAM_NAME_ALIASES in myapp/d3hoops_games_scraper.py — d3hoops aliases
-  2. MANUAL_ALIASES in myapp/score_scrapers/team_name_resolver.py — shortcode aliases
+  1. TEAM_NAME_ALIASES in myapp/d3hoops_games_scraper.py: d3hoops aliases
+  2. MANUAL_ALIASES in myapp/score_scrapers/team_name_resolver.py: shortcode aliases
 
 Each alias maps an alternate name to a display name. We then resolve the display
-name to an ncaa_id via the schools.csv we already generated.
+name to an ncaa_id through the schools.csv we already generated.
 """
 
 import csv
@@ -258,7 +258,7 @@ def _normalize(s: str) -> str:
 
 
 def load_schools_csv(path: Path) -> dict[str, str]:
-    """Load schools.csv and build a comprehensive name -> ncaa_id lookup.
+    """Load schools.csv and build a name -> ncaa_id lookup of every variant.
 
     Indexes every variant column value (display, massey, d3hoops, etc.)
     under both exact lowercase and normalized forms.

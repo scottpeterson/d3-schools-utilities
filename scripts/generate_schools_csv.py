@@ -2,13 +2,13 @@
 """Generate d3_schools/data/schools.csv by merging data from d3-bball-npi sources.
 
 Sources:
-  1. D3 Schools Name Mapping.csv — master list of ~997 schools with NCAA IDs
-  2. teams_mapping.txt — Massey names + display names (per-year, used for massey variant)
-  3. snyder_team_mapping.txt — Snyder efficiency rating names
+  1. D3 Schools Name Mapping.csv: master list of ~997 schools with NCAA IDs
+  2. teams_mapping.txt: Massey names + display names (per-year, used for massey variant)
+  3. snyder_team_mapping.txt: Snyder efficiency rating names
 
 The master file (D3 Schools Name Mapping.csv) provides:
   - ncaa_id (NCAA ID column)
-  - massey (Massey column — the massey-style name used in the master file)
+  - massey (Massey column: the massey-style name used in the master file)
   - d3hoops (d3hoops column)
   - stats_ncaa (stats.NCAA.org column)
   - ncaa_manual (NCAA Championship Manual column)
@@ -141,7 +141,7 @@ def main():
     for display, ncaa_id in display_to_ncaa.items():
         ncaa_to_display[ncaa_id] = display
 
-    # Build a comprehensive name -> ncaa_id lookup for snyder matching
+    # Build a name -> ncaa_id lookup of every variant for snyder matching
     # Include display names, d3hoops, stats_ncaa, massey (all forms)
     all_names_to_ncaa = dict(display_to_ncaa)  # display -> ncaa_id
     for row in master_rows:
@@ -175,8 +175,8 @@ def main():
     output_rows = []
     for row in master_rows:
         ncaa_id = row["ncaa_id"]
-        # The master's Display column is the canonical name (TEAM_NAMING_RULES.md);
-        # fall back to teams_mapping, then to the massey name with underscores replaced.
+        # The master's Display column is the canonical name (TEAM_NAMING_RULES.md).
+        # Fall back to teams_mapping, then to the massey name with underscores replaced.
         display = row["display"] or ncaa_to_display.get(ncaa_id, "")
         if not display and row["massey"] and row["massey"] != "-":
             display = row["massey"].replace("_", " ")

@@ -2,7 +2,7 @@
 """Generate d3_schools/data/massey/mbb/2026.csv from MBB_2026_Massey_Teams.csv.
 
 MBB Massey IDs are sport-specific (different from WBB). This script reads
-the MBB teams CSV and matches Team_Name -> ncaa_id via schools.csv massey column.
+the MBB teams CSV and matches Team_Name -> ncaa_id through the schools.csv massey column.
 """
 
 import csv
@@ -24,7 +24,7 @@ def load_massey_lookup(schools_path: Path) -> dict[str, str]:
             massey = row.get("massey", "").strip()
             if massey and massey != "-":
                 massey_to_ncaa[_normalize(massey)] = ncaa_id
-    # Former Massey names (e.g. VA_Wesleyan before Batten) live in aliases.csv
+    # Former Massey names (for example VA_Wesleyan before Batten) live in aliases.csv
     with open(schools_path.parent / "aliases.csv", "r", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             if row["variant_type"].strip() == "massey":

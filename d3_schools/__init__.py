@@ -1,4 +1,4 @@
-"""d3-schools — Canonical D3 school identity clearinghouse."""
+"""d3-schools: canonical D3 school identity clearinghouse."""
 
 from .exceptions import AmbiguousMatchError, DataLoadingError, SchoolNotFoundError
 from .models import CONFERENCES, Region, School

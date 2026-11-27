@@ -84,10 +84,10 @@ class School:
               - "ncaa_manual": NCAA Championship Manual (full official name)
               - "snyder": Matt Snyder Display format
             Values are the school's name in that variant's format.
-        conference: Conference abbreviation (e.g., "MIAA", "HCAC").
+        conference: Conference abbreviation, for example "MIAA" or "HCAC".
             Empty string for schools no longer in D3.
         region: NCAA region (1-10). 0 for schools no longer in D3.
-        gender: School type — "Coed", "Women", or "Men".
+        gender: School type: "Coed", "Women", or "Men".
     """
 
     ncaa_id: str
@@ -115,7 +115,7 @@ class School:
 
     @property
     def is_active(self) -> bool:
-        """Whether this school is currently an active D3 member.
+        """Whether this school is an active D3 member now.
 
         Schools with region=0 and no conference are no longer in D3.
         """

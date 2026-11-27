@@ -1,4 +1,4 @@
-"""SchoolRegistry — the D3 school identity clearinghouse."""
+"""SchoolRegistry: the D3 school identity clearinghouse."""
 
 import csv
 from pathlib import Path
@@ -16,7 +16,7 @@ _DATA_DIR = Path(__file__).parent / "data"
 
 
 class SchoolRegistry:
-    """The D3 school identity clearinghouse.
+    """SchoolRegistry is the D3 school identity clearinghouse.
 
     Loads bundled CSV data, builds O(1) indexes, and resolves any name
     variant to any other.
@@ -148,7 +148,7 @@ class SchoolRegistry:
         """Load all massey CSV files.
 
         Supports two directory layouts:
-          - massey/{sport}/{year}.csv  (sport-scoped, e.g., massey/wbb/2026.csv)
+          - massey/{sport}/{year}.csv  (sport-scoped, for example massey/wbb/2026.csv)
           - massey/{year}.csv          (legacy flat layout)
 
         The index key is "{sport}:{year}" for sport-scoped files, or just
@@ -159,8 +159,8 @@ class SchoolRegistry:
             return
 
         # Sport-scoped: massey/{sport}/{year}.csv
-        # Track which years have which sports so we only register bare year
-        # keys when a year has exactly one sport (avoids ID collisions).
+        # Track which years have which sports. Register a bare year key only
+        # when the year has exactly one sport, to avoid ID collisions.
         sport_dirs = sorted(d for d in massey_dir.iterdir() if d.is_dir())
         year_sports: Dict[str, List[str]] = {}  # year -> [sport, ...]
 
@@ -250,11 +250,11 @@ class SchoolRegistry:
     # ── Core Lookups ─────────────────────────────────────────────────
 
     def get(self, ncaa_id: str) -> Optional[School]:
-        """Look up a school by NCAA ID (primary key)."""
+        """Find a school by NCAA ID (primary key)."""
         return self._schools.get(ncaa_id.strip())
 
     def get_by_massey_id(self, massey_id: str, year: str) -> Optional[School]:
-        """Look up a school by Massey ID for a given year."""
+        """Find a school by Massey ID for a given year."""
         year_map = self._massey_index.get(year, {})
         ncaa_id = year_map.get(massey_id.strip())
         if ncaa_id:
@@ -269,7 +269,7 @@ class SchoolRegistry:
         Args:
             name: The name to search for.
             source: Optional variant type to restrict the search
-                    (e.g., "d3hoops", "snyder").
+                    (for example "d3hoops", "snyder").
         """
         norm = normalize(name)
         if not norm:
@@ -284,7 +284,7 @@ class SchoolRegistry:
             idx = self._variant_index.get(source, {})
             return idx.get(norm)
 
-        # Global search — return only if unambiguous
+        # Global search: return only if unambiguous
         matches = self._global_index.get(norm, [])
         if len(matches) == 1:
             return matches[0]
@@ -306,7 +306,7 @@ class SchoolRegistry:
 
         Args:
             name: Input name (any variant).
-            output: Desired output variant type (e.g., "display", "d3hoops",
+            output: Desired output variant type (for example "display", "d3hoops",
                     "ncaa_id", "massey").
             source: Optional source variant type to narrow search.
 

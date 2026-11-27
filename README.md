@@ -2,7 +2,7 @@
 
 Canonical D3 school identity clearinghouse. Pass in any name variant, get back whatever format you need.
 
-Team identity data for D3 athletics is fragmented across Massey Ratings, D3hoops.com, NCAA stats, and Snyder efficiency ratings -- each source uses its own names for the same school. This package bundles canonical data for all ~440 NCAA Division III schools and provides O(1) lookups between any naming convention.
+Massey Ratings, D3hoops.com, NCAA stats, and Snyder efficiency ratings each use their own names for the same D3 school. This package bundles canonical data for all ~440 NCAA Division III (D3) schools and provides O(1) lookups between any naming convention.
 
 ## Installation
 
@@ -42,7 +42,7 @@ registry.resolve("Anderson_IN", output="display")   # "Anderson"
 registry.resolve("Hope", output="ncaa_id")           # "286"
 registry.resolve("wash. u.", output="display")        # "WashU"
 
-# Massey ID bridge (sport-scoped -- WBB bundled)
+# Massey ID bridge (sport-scoped, WBB bundled)
 registry.get_by_massey_id("148", year="wbb:2026")  # School(ncaa_id='286', name='Hope')
 ```
 
@@ -56,8 +56,8 @@ registry.get_by_massey_id("148", year="wbb:2026")  # School(ncaa_id='286', name=
 |---|---|---|
 | `ncaa_id` | `str` | Stable NCAA ID (primary key, persists across years) |
 | `variants` | `Dict[str, str]` | Open namespace of name variants (see below) |
-| `conference` | `str` | Conference abbreviation (e.g., `"MIAA"`). Empty if no longer D3. |
-| `region` | `int` | NCAA region (1--10). `0` if no longer D3. |
+| `conference` | `str` | Conference abbreviation, for example `"MIAA"`. Empty if no longer D3. |
+| `region` | `int` | NCAA region (1 to 10). `0` if no longer D3. |
 | `gender` | `str` | `"Coed"`, `"Women"`, or `"Men"` |
 
 **Properties:**
@@ -66,7 +66,7 @@ registry.get_by_massey_id("148", year="wbb:2026")  # School(ncaa_id='286', name=
 |---|---|---|
 | `display_name` | `str` | Human-readable name. Fallback: `display` -> `massey` cleanup -> `"School {ncaa_id}"` |
 | `name` | `str` | Alias for `display_name` |
-| `is_active` | `bool` | `True` if `region > 0` (currently in D3) |
+| `is_active` | `bool` | `True` if `region > 0` (a D3 member now) |
 
 **Methods:**
 
@@ -85,7 +85,7 @@ registry.get_by_massey_id("148", year="wbb:2026")  # School(ncaa_id='286', name=
 | `ncaa_manual` | NCAA Championship Manual (full official) | `"Hope College"` |
 | `snyder` | Matt Snyder Display format | `"Hope"` |
 
-The variant namespace is **open** -- adding a column to `schools.csv` creates a new variant automatically (zero code changes).
+The variant namespace is **open**. A new column in `schools.csv` creates a new variant with no code changes.
 
 ### `Region` (IntEnum)
 
@@ -104,11 +104,11 @@ from d3_schools import CONFERENCES
 "MIAA" in CONFERENCES  # True
 ```
 
-All ~42 known D3 conferences as of the 2025--26 season.
+All ~42 known D3 conferences as of the 2025-26 season.
 
 ### Inactive Schools
 
-Schools with `region=0` and empty `conference` are no longer NCAA D3 members (e.g., Ferrum, Birmingham-Southern, Cazenovia). They remain in the registry for historical lookups.
+Schools with `region=0` and empty `conference` are no longer NCAA D3 members (for example, Ferrum, Birmingham-Southern, Cazenovia). They remain in the registry for historical lookups.
 
 ```python
 school = registry.find("Ferrum")
@@ -138,12 +138,12 @@ Loads bundled CSV data and builds O(1) indexes. Pass `data_dir` to use custom da
 ```python
 registry.get(ncaa_id: str) -> Optional[School]
 ```
-Look up a school by NCAA ID (primary key).
+Find a school by NCAA ID (primary key).
 
 ```python
 registry.get_by_massey_id(massey_id: str, year: str) -> Optional[School]
 ```
-Look up a school by Massey ID for a given year. Massey IDs are sport+gender specific (WBB bundled). Accepts `"wbb:2026"`, or a bare `"2026"` when only one sport is bundled for that year.
+Find a school by Massey ID for a given year. Massey IDs are sport+gender specific (WBB bundled). Accepts `"wbb:2026"`, or a bare `"2026"` when only one sport is bundled for that year.
 
 ---
 
@@ -281,8 +281,8 @@ registry.resolve("Hope", output="nickname") # "Flying Dutch"
 
 | Exception | Raised When |
 |---|---|
-| `SchoolNotFoundError` | `registry["999"]` -- NCAA ID not found |
-| `AmbiguousMatchError` | (Available for consumer use; `find()` returns `None` instead) |
+| `SchoolNotFoundError` | `registry["999"]`: NCAA ID not found |
+| `AmbiguousMatchError` | Available for consumer use. `find()` returns `None` instead. |
 | `DataLoadingError` | Bundled CSV files are missing or malformed |
 
 All inherit from `D3SchoolsError`.
@@ -343,9 +343,9 @@ massey_id,ncaa_id
 
 ## Adding New Variant Types
 
-1. Add a column to `schools.csv` (e.g., `jacob_schauer`)
-2. Fill in names for each school
-3. `SchoolRegistry` auto-discovers it -- no code changes needed
+1. Add a column to `schools.csv`, for example `jacob_schauer`.
+2. Enter the name for each school.
+3. `SchoolRegistry` finds the new column with no code changes.
 4. All API methods work with it immediately:
 
 ```python

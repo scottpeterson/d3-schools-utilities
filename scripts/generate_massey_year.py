@@ -8,8 +8,8 @@ teams.txt comes in two formats:
   - With headers: team_id,massey_name
   - Without headers: "   1, Adrian" (space-separated, no header)
 
-We detect which format and parse accordingly, then match massey_name -> ncaa_id
-via schools.csv massey column (normalized).
+The script detects the format and parses it. It then matches massey_name -> ncaa_id
+through the normalized schools.csv massey column.
 """
 
 import csv
@@ -32,7 +32,7 @@ def load_schools_csv(path: Path) -> dict[str, str]:
             massey = row.get("massey", "").strip()
             if massey and massey != "-":
                 massey_to_ncaa[_normalize(massey)] = ncaa_id
-    # Former Massey names (e.g. VA_Wesleyan before Batten) live in aliases.csv
+    # Former Massey names (for example VA_Wesleyan before Batten) live in aliases.csv
     with open(path.parent / "aliases.csv", "r", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             if row["variant_type"].strip() == "massey":
@@ -51,7 +51,7 @@ def parse_teams_txt(teams_txt: Path) -> list[tuple[str, str]]:
         f.seek(0)
 
         if first_line.startswith("team_id"):
-            # Has headers — use DictReader
+            # Has headers: use DictReader
             reader = csv.DictReader(f)
             for row in reader:
                 mid = row.get("team_id", "").strip()
@@ -59,7 +59,7 @@ def parse_teams_txt(teams_txt: Path) -> list[tuple[str, str]]:
                 if mid and mname:
                     entries.append((mid, mname))
         else:
-            # No headers — parse "  id, name" format
+            # No headers: parse "  id, name" format
             for line in f:
                 line = line.strip()
                 if not line:
@@ -122,7 +122,7 @@ def main():
     years_found = []
     for year_dir in sorted(data_root.iterdir()):
         teams_txt = year_dir / "teams.txt"
-        # Only bare-year dirs are WBB; sport-suffixed dirs (2026_mbb) use their own generator
+        # Only bare-year dirs are WBB. Sport-suffixed dirs (2026_mbb) use their own generator
         if year_dir.is_dir() and year_dir.name.isdigit() and teams_txt.exists():
             years_found.append((year_dir.name, teams_txt))
 

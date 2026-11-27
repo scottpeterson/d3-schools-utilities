@@ -166,7 +166,7 @@ class TestAliases:
         "name", ["Virginia Wesleyan", "Virginia Wesleyan University", "Batten"]
     )
     def test_former_name_resolves(self, real_registry, name):
-        # Virginia Wesleyan renamed to Batten; old sources still use the former name
+        # Virginia Wesleyan renamed to Batten. Old sources still use the former name
         school = real_registry.find(name)
         assert school is not None
         assert school.ncaa_id == "745"
