@@ -83,7 +83,7 @@ def load_snyder_mapping(path: Path) -> dict[str, str]:
 
 
 def _normalize_massey(name: str) -> str:
-    """Normalize a massey name for matching: lowercase, underscores/hyphens to spaces."""
+    """Lowercase a massey name and replace each `_` and `-` with a space."""
     return name.lower().replace("_", " ").replace("-", " ").strip()
 
 
@@ -92,7 +92,7 @@ def build_display_to_ncaa(master_rows: list[dict], teams_mapping: dict) -> dict[
 
     The master file has 'massey' names like "J&W RI", "SW Univ TX".
     The teams_mapping has massey names like "J&W_RI", "SW_Univ_TX".
-    We normalize both sides (underscores/hyphens to spaces, lowercase) to match.
+    The function lowercases both sides and replaces each `_` and `-` with a space.
     """
     # Build normalized massey_name -> ncaa_id from master
     massey_to_ncaa = {}
@@ -176,7 +176,7 @@ def main():
     for row in master_rows:
         ncaa_id = row["ncaa_id"]
         # The master's Display column is the canonical name (TEAM_NAMING_RULES.md).
-        # Fall back to teams_mapping, then to the massey name with underscores replaced.
+        # Fall back to teams_mapping, then to the massey name with each `_` replaced by a space.
         display = row["display"] or ncaa_to_display.get(ncaa_id, "")
         if not display and row["massey"] and row["massey"] != "-":
             display = row["massey"].replace("_", " ")

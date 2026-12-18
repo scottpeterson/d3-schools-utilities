@@ -253,7 +253,7 @@ MANUAL_ALIASES = {
 
 
 def _normalize(s: str) -> str:
-    """Normalize a name for matching: lowercase, underscores to spaces, strip periods."""
+    """Lowercase a name, replace each `_` with a space, and remove periods."""
     return s.lower().replace("_", " ").replace(".", "").strip()
 
 
@@ -298,7 +298,7 @@ def main():
         ncaa_id = name_to_ncaa.get(name.lower())
         if ncaa_id:
             return ncaa_id
-        # Normalized (no periods, underscores to spaces)
+        # Normalized name: periods removed, each `_` replaced by a space
         ncaa_id = name_to_ncaa.get(_normalize(name))
         if ncaa_id:
             return ncaa_id

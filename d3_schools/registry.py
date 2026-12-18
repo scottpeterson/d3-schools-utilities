@@ -267,7 +267,7 @@ class SchoolRegistry:
         """Find a school by any name variant. Returns None if ambiguous.
 
         Args:
-            name: The name to search for.
+            name: Any name variant of the school.
             source: Optional variant type to restrict the search
                     (for example "d3hoops", "snyder").
         """

@@ -285,7 +285,7 @@ registry.resolve("Hope", output="nickname") # "Flying Dutch"
 | `AmbiguousMatchError` | Available for consumer use. `find()` returns `None` instead. |
 | `DataLoadingError` | Bundled CSV files are missing or malformed |
 
-All inherit from `D3SchoolsError`.
+Each exception is a subclass of `D3SchoolsError`.
 
 ```python
 from d3_schools import SchoolNotFoundError
