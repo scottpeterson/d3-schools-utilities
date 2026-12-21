@@ -277,17 +277,13 @@ def load_schools_csv(path: Path) -> dict[str, str]:
     return name_to_ncaa
 
 
-def main():
-    data_dir = Path(__file__).parent.parent / "d3_schools" / "data"
-    schools_path = data_dir / "schools.csv"
+DATA_DIR = Path(__file__).parent.parent / "d3_schools" / "data"
+FIELDNAMES = ["alias_value", "variant_type", "ncaa_id"]
 
-    if not schools_path.exists():
-        print("ERROR: Run generate_schools_csv.py first to create schools.csv")
-        sys.exit(1)
 
-    print(f"Loading schools.csv from {schools_path}...")
+def build_aliases(schools_path: Path) -> tuple[list[dict[str, str]], list[tuple[str, str, str]]]:
+    """Return (sorted alias rows, unresolved aliases) built from ``schools_path``."""
     name_to_ncaa = load_schools_csv(schools_path)
-    print(f"  Built lookup with {len(name_to_ncaa)} name entries")
 
     aliases = []
     unresolved = []
@@ -349,6 +345,19 @@ def main():
         ("va wesleyan", "massey"): "745",                   # Massey name through 2025-26
         # Massey names that differ by sport
         ("worcester tech", "massey"): "808",                # WPI in Massey soccer (fall 2026)
+        # d3hoops aliases whose D3HOOPS_ALIASES targets are display names from
+        # before the 2026-10-24 renames, so resolve_name() no longer finds them
+        ("ccny", "d3hoops"): "480",                         # CCNY
+        ("concordia (minn.)", "d3hoops"): "161",            # Concordia-Moorhead
+        ("concordia-moorhead", "d3hoops"): "161",           # Concordia-Moorhead
+        ("fdu", "d3hoops"): "221",                          # FDU-Florham
+        ("fdu-florham", "d3hoops"): "221",                  # FDU-Florham
+        ("johnson and wales", "d3hoops"): "22626",          # Johnson & Wales Providence
+        ("maine maritime", "d3hoops"): "378",               # Maine Maritime
+        ("simpson", "d3hoops"): "641",                      # Simpson
+        ("st. joseph's (bklyn.)", "d3hoops"): "30072",      # St. Joseph's Brooklyn
+        ("st. joseph's (l.i.)", "d3hoops"): "1340",         # St. Joseph's Long Island
+        ("suny-purchase", "d3hoops"): "30029",              # Purchase
     }
     for (alias_val, vtype), ncaa_id in manual_overrides.items():
         aliases.append({
@@ -370,13 +379,25 @@ def main():
             seen.add(key)
             unique_aliases.append(a)
 
+    rows = sorted(unique_aliases, key=lambda x: (x["variant_type"], x["alias_value"]))
+    return rows, unresolved
+
+
+def main():
+    schools_path = DATA_DIR / "schools.csv"
+    if not schools_path.exists():
+        print("ERROR: Run generate_schools_csv.py first to create schools.csv")
+        sys.exit(1)
+
+    print(f"Loading schools.csv from {schools_path}...")
+    unique_aliases, unresolved = build_aliases(schools_path)
+
     # Write aliases.csv
-    output_path = data_dir / "aliases.csv"
-    fieldnames = ["alias_value", "variant_type", "ncaa_id"]
+    output_path = DATA_DIR / "aliases.csv"
     with open(output_path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
         writer.writeheader()
-        writer.writerows(sorted(unique_aliases, key=lambda x: (x["variant_type"], x["alias_value"])))
+        writer.writerows(unique_aliases)
 
     print(f"\nWrote {len(unique_aliases)} aliases to {output_path}")
 
