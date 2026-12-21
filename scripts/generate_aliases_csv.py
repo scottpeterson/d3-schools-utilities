@@ -347,6 +347,8 @@ def main():
         ("virginia wesleyan", "d3hoops"): "745",            # Batten
         ("virginia wesleyan university", "d3hoops"): "745", # Batten
         ("va wesleyan", "massey"): "745",                   # Massey name through 2025-26
+        # Massey names that differ by sport
+        ("worcester tech", "massey"): "808",                # WPI in Massey soccer (fall 2026)
     }
     for (alias_val, vtype), ncaa_id in manual_overrides.items():
         aliases.append({

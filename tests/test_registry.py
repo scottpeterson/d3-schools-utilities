@@ -151,6 +151,13 @@ class TestAliases:
         assert school is not None
         assert school.ncaa_id == "379"
 
+    def test_massey_soccer_name_for_wpi(self, real_registry):
+        # Massey uses "WPI" in basketball and "Worcester Tech" in soccer.
+        for name in ("WPI", "Worcester Tech"):
+            school = real_registry.find(name, "massey")
+            assert school is not None
+            assert school.ncaa_id == "808"
+
     def test_shortcode_alias(self, registry):
         school = registry.find("trin")
         assert school is not None
