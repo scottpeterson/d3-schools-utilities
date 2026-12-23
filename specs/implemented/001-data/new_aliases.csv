@@ -1,0 +1,152 @@
+alias_value,variant_type,ncaa_id,scope,display
+anderson (ind.),d3hoops,939,global,Anderson
+augustana (ill.),d3hoops,40,global,Augustana
+bethel (minn.),d3hoops,60,global,Bethel
+carroll (wis.),d3hoops,120,global,Carroll
+case reserve,d3hoops,122,global,Case Western
+central (iowa),d3hoops,126,global,Central
+clark (mass.),d3hoops,145,global,Clark
+concordia-austin,d3hoops,24400,global,Concordia (TX)
+emmanuel (mass.),d3hoops,215,global,Emmanuel
+johnson & wales,d3hoops,22626,source,Johnson & Wales Providence
+johnson st.,d3hoops,324,global,VTSU Johnson
+lyndon st.,d3hoops,30065,global,VTSU Lyndon
+maritime (n.y.),d3hoops,478,global,SUNY Maritime
+milwaukee engr.,d3hoops,20220,global,MSOE
+new paltz st.,d3hoops,475,global,SUNY New Paltz
+new york u.,d3hoops,479,global,NYU
+northern vermont-johnson,d3hoops,324,global,VTSU Johnson
+northern vermont-lyndon,d3hoops,30065,global,VTSU Lyndon
+oneonta st.,d3hoops,526,global,SUNY Oneonta
+ozarks (ark.),d3hoops,23008,global,Ozarks
+potsdam st.,d3hoops,552,global,SUNY Potsdam
+richard stockton,d3hoops,681,global,Stockton
+rochester inst.,d3hoops,580,source,RIT
+st. john's (minn.),d3hoops,602,global,St. John's
+stevens institute,d3hoops,679,global,Stevens
+tri-state,d3hoops,30037,global,Trine
+u. of new england,d3hoops,1255,global,University of New England
+utica/rome,d3hoops,9500,global,SUNY Poly
+villa julie,d3hoops,21852,global,Stevenson
+washington (mo.),d3hoops,755,global,WashU
+wentworth inst.,d3hoops,762,global,Wentworth
+wesleyan (conn.),d3hoops,764,global,Wesleyan (CT)
+western conn. st.,d3hoops,770,global,Western Connecticut St.
+wilmington (ohio),d3hoops,1461,global,Wilmington
+wis.-river falls,d3hoops,801,global,UW-River Falls
+brockport state,directors_cup,78,global,SUNY Brockport
+california lutheran,directors_cup,105,global,Cal Lutheran
+california tech,directors_cup,89,global,Caltech
+capital (oh),directors_cup,117,global,Capital
+castleton state,directors_cup,123,global,VTSU Castleton
+city college of new york,directors_cup,480,global,CCNY
+connecticut,directors_cup,163,source,Connecticut College
+eastern (pa),directors_cup,8968,global,Eastern
+eastern connecticut state,directors_cup,200,global,Eastern Connecticut St.
+fairleigh dickinson - florham,directors_cup,221,global,FDU-Florham
+fredonia state,directors_cup,242,global,Fredonia St.
+hobart/william smith,directors_cup,30073,global,William Smith
+illinois,directors_cup,297,source,Illinois College
+johnson & wales,directors_cup,22626,source,Johnson & Wales Providence
+massachusetts boston,directors_cup,401,global,UMass Boston
+massachusetts dartmouth,directors_cup,656,global,UMass Dartmouth
+merchant marine academy,directors_cup,724,global,Merchant Marine
+mississippi university for women,directors_cup,431,global,MUW
+mount saint mary (ny),directors_cup,1468,global,Mt. St. Mary
+north carolina wesleyan,directors_cup,491,global,NC Wesleyan
+penn college of technology,directors_cup,30190,global,Penn College
+pittsburgh bradford,directors_cup,1315,global,Pitt-Bradford
+pittsburgh greensburg,directors_cup,11839,global,Pitt-Greensburg
+rhode island,directors_cup,571,source,Rhode Island College
+sage colleges,directors_cup,11036,global,Sage
+saint joseph's college of maine,directors_cup,605,global,St. Joseph's (ME)
+sewanee (univ. of the south),directors_cup,652,global,Sewanee
+st. joseph,directors_cup,8687,source,St. Joseph (CT)
+suny oswego,directors_cup,530,global,Oswego St.
+univ. of new england,directors_cup,1255,global,University of New England
+university of northwestern,directors_cup,30031,source,Northwestern (MN)
+usmma,directors_cup,724,global,Merchant Marine
+washington-st. louis,directors_cup,755,global,WashU
+western connecticut state,directors_cup,770,global,Western Connecticut St.
+western new england state,directors_cup,775,global,Western New England
+william paterson (nj),directors_cup,787,global,William Paterson
+wisconsin eau claire,directors_cup,793,global,UW-Eau Claire
+wisconsin la crosse,directors_cup,795,global,UW-La Crosse
+wisconsin oshkosh,directors_cup,798,global,UW-Oshkosh
+wisconsin platteville,directors_cup,800,global,UW-Platteville
+wisconsin river falls,directors_cup,801,global,UW-River Falls
+wisconsin stevens point,directors_cup,802,global,UW-Stevens Point
+wisconsin stout,directors_cup,803,global,UW-Stout
+wisconsin superior,directors_cup,804,global,UW-Superior
+wisconsin whitewater,directors_cup,805,global,UW-Whitewater
+central (ia),former_display,126,global,Central
+central ia,former_display,126,global,Central
+city college (ny),former_display,480,global,CCNY
+johnson & wales (nc),former_display,30245,global,Johnson & Wales Charlotte
+johnson & wales (ri),former_display,22626,global,Johnson & Wales Providence
+cms,massey_soccer,142,source,Claremont-Mudd-Scripps
+geneseo,polls,247,global,SUNY Geneseo
+gustavus,polls,266,global,Gustavus Adolphus
+oswego,polls,530,global,Oswego St.
+penn state university-behrend,polls,538,global,Penn St. Behrend
+plattsburgh,polls,547,global,Plattsburgh St.
+washington university (mo.),polls,755,global,WashU
+washington-st. louis,polls,755,global,WashU
+york college of pennsylvania,polls,815,global,York (PA)
+bald,score_feeds,46,source,Baldwin Wallace
+bw,score_feeds,46,source,Baldwin Wallace
+cnu,score_feeds,139,source,Christopher Newport
+gfu,score_feeds,1094,source,George Fox
+jcu,score_feeds,320,source,John Carroll
+mcb,score_feeds,426,source,Millsaps
+ohiono,score_feeds,517,global,Ohio Northern
+rwu,score_feeds,583,source,Roger Williams
+su,score_feeds,637,source,Shenandoah
+tcb,score_feeds,715,source,Trinity (TX)
+tub,score_feeds,715,source,Trinity (TX)
+uwec,score_feeds,793,source,UW-Eau Claire
+uwrf,score_feeds,801,source,UW-River Falls
+uwsp,score_feeds,802,source,UW-Stevens Point
+uww,score_feeds,805,source,UW-Whitewater
+w&l,score_feeds,752,source,Washington & Lee
+wisconsin-eau claire,score_feeds,793,global,UW-Eau Claire
+wisconsin-la crosse,score_feeds,795,global,UW-La Crosse
+wisconsin-oshkosh,score_feeds,798,global,UW-Oshkosh
+wisconsin-platteville,score_feeds,800,global,UW-Platteville
+wisconsin-river falls,score_feeds,801,global,UW-River Falls
+wisconsin-stevens point,score_feeds,802,global,UW-Stevens Point
+wisconsin-stout,score_feeds,803,global,UW-Stout
+wisconsin-superior,score_feeds,804,global,UW-Superior
+wisconsin-whitewater,score_feeds,805,global,UW-Whitewater
+woo,score_feeds,807,source,Wooster
+wtm,score_feeds,780,source,Whitman
+cobleskill st.,stats_ncaa,30083,global,SUNY Cobleskill
+concordia-m'head,stats_ncaa,161,global,Concordia (MN)
+iit,stats_ncaa,30172,source,Illinois Tech
+johnson & wales (ri),stats_ncaa,22626,global,Johnson & Wales Providence
+st. joseph's (brkln),stats_ncaa,30072,global,St. Joseph's Brooklyn
+western conn. st.,stats_ncaa,770,global,Western Connecticut St.
+wis.-river falls,stats_ncaa,801,global,UW-River Falls
+pratt institute,transfers,2715,global,Pratt
+amc,uscho,26,source,Anna Maria
+cnt,uscho,30165,source,SUNY Canton
+conc,uscho,161,source,Concordia (MN)
+concmoor,uscho,161,source,Concordia (MN)
+ga,uscho,266,source,Gustavus Adolphus
+geneseo,uscho,247,global,SUNY Geneseo
+genst,uscho,247,source,SUNY Geneseo
+jw,uscho,22626,source,Johnson & Wales Providence
+morr,uscho,30067,source,SUNY Morrisville
+morrisville,uscho,30067,global,SUNY Morrisville
+nland,uscho,1267,source,Northland
+oswst,uscho,530,source,Oswego St.
+plattsburgh,uscho,547,global,Plattsburgh St.
+plattst,uscho,547,source,Plattsburgh St.
+potsdam,uscho,552,global,SUNY Potsdam
+potsst,uscho,552,source,SUNY Potsdam
+stjohns,uscho,602,source,St. John's
+stmary,uscho,612,source,St. Mary's (MN)
+stmarys,uscho,612,source,St. Mary's (MN)
+trinity,uscho,713,source,Trinity (CT)
+une,uscho,1255,source,University of New England
+usj,uscho,8687,source,St. Joseph (CT)

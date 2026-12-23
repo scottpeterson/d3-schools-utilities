@@ -304,3 +304,32 @@ class TestOverlay:
         school = registry.find("Flying Dutch")
         assert school is not None
         assert school.ncaa_id == "286"
+
+
+class TestSourceAliases:
+    @pytest.mark.parametrize("name", ["Trinity", "Illinois", "Hobart & Smith"])
+    def test_ambiguous_name_with_no_source_gives_none(self, real_registry, name):
+        assert real_registry.find(name) is None
+
+    @pytest.mark.parametrize(
+        "name, source, ncaa_id",
+        [
+            ("trinity", "uscho", "713"),
+            ("illinois", "directors_cup", "297"),
+            ("capital (oh)", "", "117"),
+            ("capital (oh)", "directors_cup", "117"),
+        ],
+    )
+    def test_alias_resolves(self, real_registry, name, source, ncaa_id):
+        assert real_registry.find(name, source=source).ncaa_id == ncaa_id
+
+    def test_find_all_gives_both_schools(self, real_registry):
+        schools = real_registry.find_all("Hobart & Smith")
+        assert {s.ncaa_id for s in schools} == {"282", "30073"}
+
+    def test_unknown_ncaa_id_raises(self, sample_data_dir):
+        (sample_data_dir / "source_aliases.csv").write_text(
+            "alias_value,variant_type,ncaa_id,scope,display\nnowhere,polls,99999,global,Nowhere\n"
+        )
+        with pytest.raises(KeyError):
+            SchoolRegistry(data_dir=sample_data_dir)

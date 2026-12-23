@@ -44,6 +44,7 @@ class SchoolRegistry:
         """Load all bundled data files and build indexes."""
         self._load_schools()
         self._load_aliases()
+        self._load_source_aliases()
         self._load_massey_years()
 
     def _load_schools(self) -> None:
@@ -143,6 +144,29 @@ class SchoolRegistry:
                     self._global_index[norm] = []
                 if school not in self._global_index[norm]:
                     self._global_index[norm].append(school)
+
+    def _load_source_aliases(self) -> None:
+        """Load source_aliases.csv: spellings that one source uses.
+
+        A row with the scope "global" resolves with no source and with its
+        variant_type as the source. A row with the scope "source" resolves only
+        with its variant_type, because the name can mean another college elsewhere.
+
+        Raises KeyError when a row has an ncaa_id that is not in schools.csv.
+        """
+        path = self._data_dir / "source_aliases.csv"
+        if not path.exists():
+            return  # Aliases are optional
+
+        with open(path, "r", encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                school = self._schools[row["ncaa_id"].strip()]
+                norm = normalize(row["alias_value"])
+                self._variant_index.setdefault(row["variant_type"].strip(), {})[norm] = school
+                if row["scope"].strip() == "global":
+                    matches = self._global_index.setdefault(norm, [])
+                    if school not in matches:
+                        matches.append(school)
 
     def _load_massey_years(self) -> None:
         """Load all massey CSV files.

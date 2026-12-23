@@ -277,6 +277,43 @@ registry.resolve("Hope", output="nickname") # "Flying Dutch"
 
 ---
 
+## Player Names
+
+These functions compare a player's name from any source with the name on a roster.
+
+```python
+from d3_schools import clean_name, match_player, player_key
+
+clean_name("01 Black,Bruce")     # "Bruce Black"
+player_key("Erik Sjøstedt")      # "erik sjostedt"
+
+match_player("Robert Jones Jr", ["Robert Jones", "Robert Jones Jr."])  # ("Robert Jones Jr.", 0)
+match_player("Cam Morel", ["Cameron Morel"])                           # ("Cameron Morel", 1)
+match_player("J. Smith", ["John Smith", "James Smith"])                # None
+```
+
+| Function | Returns |
+|---|---|
+| `repair(text)` | The text with double-encoded characters corrected: `DedÃ³s` gives `Dedós` |
+| `ascii_fold(text)` | The text in ASCII, with accents removed: `Sjøstedt` gives `Sjostedt` |
+| `clean_name(text)` | A box score name with no number or position, first name first |
+| `suffix_last(name)` | `Jr. Dean Yellen` as `Dean Yellen Jr.` |
+| `split_suffix(name)` | The name with no suffix, and the suffix |
+| `player_key(name)` | The form to compare: lowercase letters and single spaces, with no suffix |
+| `match_player(name, roster, weakest_rule=3)` | The roster name and the number of the rule that matched it, or `None` |
+
+`match_player` uses the first rule that a roster name fits. If two roster names fit the same rule, the result is `None`.
+
+| Rule | A roster name fits when |
+|---|---|
+| 0 | The keys are equal. The suffix counts only if two or more roster names have that key |
+| 1 | The first letters are equal, as are the words after the first |
+| 2 | Every word of one name is in the other name |
+| 3 | The spellings are at least 85% alike |
+| 4 | The words after the first are equal. This rule can join two brothers, so it runs only with `weakest_rule=4` |
+
+---
+
 ## Exceptions
 
 | Exception | Raised When |
@@ -304,6 +341,7 @@ except SchoolNotFoundError as e:
 d3_schools/data/
   schools.csv              # 442 schools, 6 variant columns + metadata
   aliases.csv              # 147 many-to-one aliases (d3hoops, shortcodes, former Massey names)
+  source_aliases.csv       # 151 spellings from single sources, with a scope
   massey/
     wbb/                   # Women's Basketball (sport+gender scoped)
       2024.csv             # 423 Massey ID -> NCAA ID mappings
@@ -330,6 +368,25 @@ alias_value,variant_type,ncaa_id
 wash. u.,d3hoops,379
 trin,shortcode,716
 ```
+
+### `source_aliases.csv` format
+
+Each row is a spelling that one source uses, such as the `uscho` hockey pages or the Directors' Cup standings.
+
+```csv
+alias_value,variant_type,ncaa_id,scope,display
+anderson (ind.),d3hoops,939,global,Anderson
+```
+
+- `scope` is `global`: the spelling resolves with or without a source.
+- `scope` is `source`: the spelling resolves only with its `variant_type` as the source.
+
+```python
+registry.find("trinity")                  # None, because two schools use the name
+registry.find("trinity", source="uscho")  # Trinity (CT)
+```
+
+The code does not read the `display` column. An `ncaa_id` that is not in `schools.csv` raises `KeyError`.
 
 ### `massey/wbb/{year}.csv` format
 
