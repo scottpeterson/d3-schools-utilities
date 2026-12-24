@@ -1,6 +1,7 @@
 """SchoolRegistry: the D3 school identity clearinghouse."""
 
 import csv
+from functools import lru_cache
 from pathlib import Path
 from typing import Dict, Iterator, List, Optional
 
@@ -427,3 +428,27 @@ class SchoolRegistry:
 
     def __repr__(self) -> str:
         return f"SchoolRegistry({len(self._schools)} schools)"
+
+
+@lru_cache(maxsize=1)
+def _bundled() -> SchoolRegistry:
+    return SchoolRegistry()
+
+
+def display_name(name: str, source: str = "") -> Optional[str]:
+    """The Display name of the school that ``source`` calls ``name``, or None.
+
+    The spellings of ``source`` come first, then every spelling in the package.
+    None means that no school or more than one school fits.
+
+    Examples:
+        >>> display_name("Pacific (Ore.)", "d3hoops")
+        'Pacific'
+        >>> display_name("trinity", "uscho")
+        'Trinity (CT)'
+        >>> display_name("trinity") is None
+        True
+    """
+    registry = _bundled()
+    school = registry.find(name, source=source) or registry.find(name)
+    return school.display_name if school else None

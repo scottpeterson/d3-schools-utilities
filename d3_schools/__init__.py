@@ -11,7 +11,7 @@ from .players import (
     split_suffix,
     suffix_last,
 )
-from .registry import SchoolRegistry
+from .registry import SchoolRegistry, display_name
 
 __all__ = [
     "CONFERENCES",
@@ -23,6 +23,7 @@ __all__ = [
     "DataLoadingError",
     "ascii_fold",
     "clean_name",
+    "display_name",
     "match_player",
     "player_key",
     "repair",

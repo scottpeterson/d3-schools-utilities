@@ -195,6 +195,20 @@ registry.resolve("Trinity (Texas)", source="d3hoops",
 
 ---
 
+#### Display name in one call
+
+```python
+from d3_schools import display_name
+
+display_name("Pacific (Ore.)", "d3hoops")  # "Pacific"
+display_name("trinity", "uscho")           # "Trinity (CT)"
+display_name("trinity")                    # None, because two schools use the name
+```
+
+The spellings of the source come first, then every spelling in the package.
+
+---
+
 #### Massey ID Bridge
 
 Massey IDs are year-specific and sport+gender-specific. The bundled data includes WBB (Women's Basketball) mappings for 2024 through 2027 and MBB (Men's Basketball) mappings for 2026.
@@ -341,7 +355,7 @@ except SchoolNotFoundError as e:
 d3_schools/data/
   schools.csv              # 442 schools, 6 variant columns + metadata
   aliases.csv              # 147 many-to-one aliases (d3hoops, shortcodes, former Massey names)
-  source_aliases.csv       # 151 spellings from single sources, with a scope
+  source_aliases.csv       # 154 spellings from single sources, with a scope
   massey/
     wbb/                   # Women's Basketball (sport+gender scoped)
       2024.csv             # 423 Massey ID -> NCAA ID mappings

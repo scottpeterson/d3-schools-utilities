@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from d3_schools import SchoolNotFoundError, SchoolRegistry
+from d3_schools import SchoolNotFoundError, SchoolRegistry, display_name
 from d3_schools.models import School
 
 
@@ -333,3 +333,20 @@ class TestSourceAliases:
         )
         with pytest.raises(KeyError):
             SchoolRegistry(data_dir=sample_data_dir)
+
+
+class TestDisplayName:
+    @pytest.mark.parametrize(
+        "name, source, expected",
+        [
+            ("trinity", "uscho", "Trinity (CT)"),  # the source's own spelling
+            ("Hope College", "d3hoops", "Hope"),  # a spelling of another source
+            ("trinity", "", None),  # two schools
+            ("Union (N.Y.)", "d3hoops", "Union"),
+            ("Mt. St. Mary (N.Y.)", "d3hoops", "Mt. St. Mary"),
+            ("St._Joseph-s_(Maine)", "d3hoops", "St. Joseph's (ME)"),
+            ("Nowhere", "d3hoops", None),
+        ],
+    )
+    def test_source_first_then_every_spelling(self, name, source, expected):
+        assert display_name(name, source) == expected

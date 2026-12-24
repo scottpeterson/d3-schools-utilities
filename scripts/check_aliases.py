@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that the package resolves the school spellings that d3-bball-npi uses.
 
-Reads the 12 alias tables and the master school list of a d3-bball-npi checkout.
+Reads the 7 alias tables and the master school list of a d3-bball-npi checkout.
 Exits 1 when a result differs from the expected result below.
 
 Usage:
@@ -18,15 +18,10 @@ from d3_schools import School, SchoolRegistry
 
 # (file, dict name, variant_type)
 TABLES = [
-    ("myapp/d3hoops_games_scraper.py", "TEAM_NAME_ALIASES", "d3hoops"),
-    ("d3hoops_schedule_scraper.py", "aliases", "d3hoops"),
-    ("build_sport_records.py", "D3HOOPS_SPELLINGS", "d3hoops"),
-    ("update_d3hoops_poll_sheet.py", "ALIASES", "d3hoops"),
     ("validate_historical_completeness.py", "NCAA_TO_PROJECT_ALIASES", "stats_ncaa"),
     ("scrape_directors_cup.py", "NACDA_ALIASES", "directors_cup"),
     ("myapp/score_scrapers/team_name_resolver.py", "MANUAL_ALIASES", "score_feeds"),
     ("myapp/polls.py", "ALIASES", "polls"),
-    ("create_preseason_poll_report.py", "POLL_ALIASES", "polls"),
     ("build_sport_transfers.py", "SHORT", "transfers"),
     ("myapp/soccer/teams.py", "SOURCE_ALIASES", "massey_soccer"),
     ("myapp/ice_hockey.py", "CODES", "uscho"),
@@ -45,20 +40,16 @@ MASTER_COLUMNS = [
 EXPECTED_UNRESOLVED = {
     "cheyney university",
     "cmsv",
-    "daniel webster",
     "florida international university",
     "frostburg st.",
-    "louisiana college",
-    "penn",
     "penn state york",
     "rocky mountain college",
     "saint michael's college",
-    "southern vermont",
     "trinity christian college",
     "u of rio grande",
 }
 # The spelling resolves and the table's value for it does not.
-EXPECTED_VALUE_UNRESOLVED = {"muw", "St. Joseph (CT)", "Bridgewater (VA)"}
+EXPECTED_VALUE_UNRESOLVED = {"St. Joseph (CT)", "Bridgewater (VA)"}
 # Two schools use this name.
 EXPECTED_MASTER_UNRESOLVED = {"Hobart & Smith"}
 
